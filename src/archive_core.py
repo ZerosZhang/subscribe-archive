@@ -452,21 +452,41 @@ def _write_index_page(today, index_path, entries):
         body.append("</ul>")
         next_index += 1
 
-    # ---------- 右侧悬浮目录 ----------
-    toc = ['<aside class="index-toc">', '<div class="toc-title">目录</div>', "<ol>"]
+    # ---------- 悬浮目录（固定在窗口右侧，默认 5 秒后折叠，鼠标移入展开）----------
+    toc = ['<aside class="index-toc-float" id="index-toc">',
+           '<div class="toc-tab">目录</div>',
+           '<div class="toc-panel">',
+           '<div class="toc-title">目录</div>', "<ol>"]
     for anchor, text, count in toc_items:
         toc.append(
             f'<li><a href="#{anchor}">{html_escape(text)}</a>'
             f'<span class="toc-count">{html_escape(count)}</span></li>'
         )
     toc.append("</ol>")
+    toc.append("</div>")
     toc.append("</aside>")
+    toc.append(
+        "<script>\n"
+        "(function () {\n"
+        "  var toc = document.getElementById('index-toc');\n"
+        "  if (!toc) return;\n"
+        "  var timer;\n"
+        "  function open() { toc.classList.add('toc-open'); clearTimeout(timer); }\n"
+        "  function scheduleClose() {\n"
+        "    clearTimeout(timer);\n"
+        "    timer = setTimeout(function () { toc.classList.remove('toc-open'); }, 5000);\n"
+        "  }\n"
+        "  open();\n"
+        "  scheduleClose();\n"
+        "  toc.addEventListener('mouseenter', open);\n"
+        "  toc.addEventListener('mouseleave', scheduleClose);\n"
+        "})();\n"
+        "</script>"
+    )
 
     layout = (
-        '<div class="index-layout">'
         f'<div class="index-body">{"".join(body)}</div>'
         + "".join(toc)
-        + "</div>"
     )
 
     page = render_document(f"{today} 归档", layout)

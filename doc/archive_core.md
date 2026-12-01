@@ -85,7 +85,7 @@ run_archive(selected_steps, today, log, on_progress=None, should_stop=None,
 - 步骤 2 以 **`overwrite=refresh`** 调用 `download_articles`：默认只补缺失的原始 HTML，同一天重跑不会重复抓站点；`--refresh` 才覆盖重下
 - 步骤 3 原始 HTML 与成品 HTML 分目录存放：原始在 `temp_data/raw/<日期>/`，成品在 `result/<日期>/`，避免同名相互覆盖；`scan_and_convert` 对 raw 目录下所有 `*.html` 逐个重渲染，**本来就是覆盖写**
 - 步骤 4 **断点续跑**：已有摘要的文章跳过（不调 API），只补没有摘要的那几篇；`force=True` 才全部重算
-- 步骤 4 生成 `result/<日期>/YYYY年MM月DD日.html` 索引页，结构为「顶部订阅结果表 → 按来源分组（篇数降序 + 中文序号）→ 仅链接热榜」，右侧是 `position: sticky` 的悬浮目录（窄屏自动隐藏）；文章链接带 `target="_blank"`，**在新标签页打开**，避免从总览跳转时覆盖当前页面
+- 步骤 4 生成 `result/<日期>/YYYY年MM月DD日.html` 索引页，结构为「顶部订阅结果表 → 按来源分组（篇数降序 + 中文序号）→ 仅链接热榜」，右侧是固定的悬浮目录（默认 5 秒后折叠，鼠标移入展开，窄屏自动隐藏）；文章链接带 `target="_blank"`，**在新标签页打开**，避免从总览跳转时覆盖当前页面
 - 顶部**订阅结果表**读 `report.feed_rows(today)`：每源一行，结果分「获取更新失败 / 全部失败 / 部分成功（n/m）/ 全部成功（m）/ 获取成功（m 条链接）/ 无更新 / 未检查」，说明列写逐工序失败篇数（如「下载失败 2 篇、摘要失败 1 篇」）；当天完全没有抓取记录时不画表格
 - 仅链接热榜（`archive=false`）**只列当天抓到的条目**：当天没抓到（或抓取失败，`report.failed_fetch_urls()`）的源整段不显示，不回退显示「最近 30 条」旧内容
 - **索引页只依赖本地文件**（当日结果 JSON + 文章列表 JSON + 成品 HTML），因此 `--reindex` 生成的页面与当天跑出来的一致

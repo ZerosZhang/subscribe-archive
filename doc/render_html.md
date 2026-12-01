@@ -30,7 +30,7 @@
 - 改 `result/style.css` 一个文件，全部页面立刻跟着变，页面文件本身不用动；
 - 内容与现有文件一致时跳过写入，重渲染不会白白改动 mtime（对 NAS / 同步盘友好）。
 - 索引页专用样式也在 `BASE_CSS` 里：`.index-layout`（正文 + 目录两栏栅格）、
-  `.index-toc`（`position: sticky`，窄屏 900px 以下隐藏）、`.feed-table`（订阅结果表，
+  `.index-toc`（旧版行内 sticky 目录）与 `.index-toc-float`（新版固定悬浮目录，折叠/展开，窄屏 700px 以下隐藏）、`.feed-table`（订阅结果表，
   状态色 `.st-ok/.st-partial/.st-none/.st-fail/.st-unknown`）
 
 > 代价：`result/` 根下的 `style.css` 是日期目录之外的公共文件。单独把**一个**日期目录
