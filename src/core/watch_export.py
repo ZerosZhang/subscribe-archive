@@ -36,7 +36,7 @@ WATCH_DB_PATH = TEMP_DIR / "watch.db"
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36")
-TIMEOUT = 20
+TIMEOUT = 60
 
 # 新订阅的默认归档方式：「仅链接」——只把标题与链接列进索引页，
 # 不下载原文、不渲染、不做 AI 摘要。要归档全文的源在 watch_feeds.json
